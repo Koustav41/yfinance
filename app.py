@@ -29,7 +29,16 @@ st.markdown(
     """
     <style>
       div[data-testid="stMetric"] {background: rgba(127,127,127,.06);
-        border: 1px solid rgba(127,127,127,.18); border-radius: 10px; padding: 10px 14px;}
+        border: 1px solid rgba(127,127,127,.18); border-radius: 10px; padding: 10px 14px;
+        box-sizing: border-box; min-height: 124px;}  /* same size with or without a delta line */
+      /* shrink values with the screen instead of truncating them ("34...") */
+      div[data-testid="stMetricValue"] {font-size: clamp(1.15rem, 2.1vw, 2.25rem);}
+      div[data-testid="stMetricValue"] > div {overflow: visible; text-overflow: clip; white-space: nowrap;}
+      /* phones: cards stack full width, so use a normal value size and drop the fixed height */
+      @media (max-width: 640px) {
+        div[data-testid="stMetric"] {min-height: 0;}
+        div[data-testid="stMetricValue"] {font-size: 1.8rem;}
+      }
       .block-container {padding-top: 2.4rem;}
     </style>
     """,
@@ -265,7 +274,7 @@ with tab_tech:
     m[2].metric("Period low", f"{r['Period Low']:,.2f}")
     last_rsi = an.rsi(c).dropna()
     m[3].metric("RSI (14)", f"{last_rsi.iloc[-1]:.1f}" if len(last_rsi) else "n/a")
-    m[4].metric("Max drawdown", f"{r['Max Drawdown %']:.1f}%")
+    m[4].metric("Drawdown", f"{r['Max Drawdown %']:.1f}%")  # largest fall from a peak
 
 # =====================================================================
 # Risk & returns

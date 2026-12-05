@@ -1,5 +1,5 @@
 """
-Market Pulse by Classroom Tech (Satyaki Das, +91 89818 38547) - a multi-filter stock / crypto / index dashboard built on yfinance.
+Market Pulse - a multi-filter stock / crypto / index dashboard built on yfinance.
 
 Run:  streamlit run app.py
 """
@@ -16,14 +16,11 @@ from plotly.subplots import make_subplots
 import analytics as an
 from config import (INDICATORS, INTERVALS, MARKETS, PERIODS, PERIODS_PER_YEAR,
                     UNIVERSE)
-from branding import BLUE, BRAND, DARK, DARKER, LOGO_DARK, LOGO_LIGHT, ORANGE, logo_b64
 from data import load_dividends, load_financials, load_info, load_many_info, load_prices
 
-st.set_page_config(page_title="Market Pulse | Classroom Tech", page_icon="📈", layout="wide",
-                   menu_items={"About": f"Market Pulse by {BRAND['author']}, {BRAND['org']}. Call / WhatsApp {BRAND['phone']}"})
-st.logo(LOGO_DARK, link=BRAND["site_url"], size="large")
+st.set_page_config(page_title="Market Pulse", page_icon="📈", layout="wide")
 
-PALETTE = [BLUE, "#f97316", "#16a34a", "#db2777", "#7c3aed",
+PALETTE = ["#2563eb", "#f97316", "#16a34a", "#db2777", "#7c3aed",
            "#0891b2", "#ca8a04", "#dc2626", "#4b5563", "#65a30d"]
 UP, DOWN = "#16a34a", "#dc2626"
 PLOTLY_CFG = {"displaylogo": False}
@@ -33,28 +30,9 @@ st.markdown(
     <style>
       div[data-testid="stMetric"] {background: rgba(127,127,127,.06);
         border: 1px solid rgba(127,127,127,.18); border-radius: 10px; padding: 10px 14px;}
-      .block-container {padding-top: 3.2rem;}
-      .ct-hero {background: linear-gradient(120deg, %(darker)s 0%%, %(dark)s 70%%, #10233f 100%%);
-        border-radius: 14px; padding: 22px 26px; display: flex; align-items: center;
-        justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 6px;}
-      .ct-hero img {height: 30px; display: block;}
-      .ct-kicker {color: %(orange)s; font-size: .72rem; font-weight: 700; letter-spacing: .14em;
-        text-transform: uppercase; margin: 12px 0 2px;}
-      .ct-title {color: #fff !important; font-size: 2.1rem; font-weight: 800; line-height: 1.15; margin: 0;}
-      .ct-by {color: #aab2bf; font-size: .92rem; margin-top: 4px;}
-      .ct-by b {color: #fff;}
-      .ct-cta {display: flex; flex-direction: column; gap: 8px; align-items: flex-end;}
-      .ct-btn {background: %(blue)s; color: #fff !important; text-decoration: none !important;
-        padding: 10px 16px; border-radius: 9px; font-weight: 700; font-size: .95rem; white-space: nowrap;}
-      .ct-links a {color: #aab2bf !important; font-size: .82rem; margin-left: 12px; text-decoration: none;}
-      .ct-card {border: 1px solid rgba(127,127,127,.25); border-radius: 10px; padding: 12px 14px;
-        font-size: .85rem; line-height: 1.55;}
-      .ct-card a {color: %(blue)s; text-decoration: none; font-weight: 600;}
-      .ct-foot {margin-top: 28px; padding: 14px 4px; border-top: 1px solid rgba(127,127,127,.25);
-        color: #6b7280; font-size: .85rem; text-align: center;}
-      .ct-foot a {color: %(blue)s; text-decoration: none; font-weight: 600;}
+      .block-container {padding-top: 2.4rem;}
     </style>
-    """ % {"darker": DARKER, "dark": DARK, "blue": BLUE, "orange": ORANGE},
+    """,
     unsafe_allow_html=True,
 )
 
@@ -68,7 +46,7 @@ def label(t: str) -> str:
 # =====================================================================
 sb = st.sidebar
 sb.title("📈 Market Pulse")
-sb.caption(f"By **{BRAND['author']}** · {BRAND['org']}  \nData: Yahoo Finance via `yfinance`")
+sb.caption("Data: Yahoo Finance via `yfinance`")
 
 sb.subheader("1. Universe")
 markets = sb.multiselect("Market", MARKETS, default=["US Equities", "Indices"])
@@ -113,35 +91,10 @@ rf = sb.number_input("Risk-free rate % (for Sharpe)", 0.0, 15.0, 4.0, step=0.25)
 if sb.button("🔄 Clear cache & refresh"):
     st.cache_data.clear()
 
-sb.markdown(
-    f"""<div class="ct-card"><b>{BRAND['org']}</b><br>
-    Built by {BRAND['author']}<br>
-    📞 <a href="{BRAND['tel']}">{BRAND['phone']}</a><br>
-    💬 <a href="{BRAND['whatsapp']}" target="_blank">WhatsApp</a> ·
-    🌐 <a href="{BRAND['site_url']}" target="_blank">{BRAND['site']}</a><br>
-    📸 <a href="{BRAND['instagram_url']}" target="_blank">{BRAND['instagram']}</a></div>""",
-    unsafe_allow_html=True,
-)
-
 # =====================================================================
 # Data
 # =====================================================================
-st.markdown(
-    f"""<div class="ct-hero">
-      <div>
-        <img src="data:image/png;base64,{logo_b64(LOGO_LIGHT)}" alt="{BRAND['org']}">
-        <div class="ct-kicker">Live market analytics</div>
-        <div class="ct-title">Market Pulse Dashboard</div>
-        <div class="ct-by">Built by <b>{BRAND['author']}</b> · {BRAND['role']}</div>
-      </div>
-      <div class="ct-cta">
-        <a class="ct-btn" href="{BRAND['whatsapp']}" target="_blank">📞 Call / WhatsApp {BRAND['phone']}</a>
-        <div class="ct-links"><a href="{BRAND['site_url']}" target="_blank">{BRAND['site']}</a>
-          <a href="{BRAND['instagram_url']}" target="_blank">{BRAND['instagram']}</a></div>
-      </div>
-    </div>""",
-    unsafe_allow_html=True,
-)
+st.title("Market Pulse Dashboard")
 
 if not tickers:
     st.info("Pick at least one ticker in the sidebar to begin.")
@@ -218,7 +171,7 @@ with tab_over:
         view.insert(0, "Name", [UNIVERSE.get(t, (t,))[0] for t in view.index])
         view.insert(1, "Pass", ["✅" if t in passed else "—" for t in view.index])
         st.dataframe(
-            view.style.format({c: "{:,.2f}" for c in view.columns if view[c].dtype != object}, na_rep="–")
+            view.style.format({c: "{:,.2f}" for c in view.select_dtypes("number").columns}, na_rep="–")
             .background_gradient(subset=["Period Return %"], cmap="RdYlGn"),
             width="stretch",
         )
@@ -447,10 +400,4 @@ with tab_data:
 # =====================================================================
 # Footer
 # =====================================================================
-st.markdown(
-    f"""<div class="ct-foot">© {date.today().year} {BRAND['org']} · Built by <b>{BRAND['author']}</b> ·
-    Call / WhatsApp <a href="{BRAND['whatsapp']}" target="_blank">{BRAND['phone']}</a> ·
-    <a href="{BRAND['site_url']}" target="_blank">{BRAND['site']}</a><br>
-    Data from Yahoo Finance via yfinance, for learning and research only, not investment advice.</div>""",
-    unsafe_allow_html=True,
-)
+st.caption("Data from Yahoo Finance via yfinance. For learning and research only, not investment advice.")

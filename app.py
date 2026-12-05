@@ -200,8 +200,10 @@ with tab_tech:
     lower_panels = [i for i in ["Volume", "RSI (14)", "MACD"] if i in indicators]
     rows = 1 + len(lower_panels)
     heights = [0.55] + [0.45 / len(lower_panels)] * len(lower_panels) if lower_panels else [1]
-    fig = make_subplots(rows=rows, cols=1, shared_xaxes=True, vertical_spacing=0.03,
-                        row_heights=heights, subplot_titles=[label(focus)] + lower_panels)
+    # Panel names go on the y-axes (not as subplot titles) so nothing collides with the legend
+    fig = make_subplots(rows=rows, cols=1, shared_xaxes=True,
+                        vertical_spacing=0.06 if lower_panels else 0, row_heights=heights)
+    st.markdown(f"**{label(focus)}** · {chart_type.lower()} chart")
 
     if chart_type == "Candlestick":
         fig.add_trace(go.Candlestick(x=c.index, open=o, high=h, low=l, close=c, name="Price",
@@ -240,11 +242,18 @@ with tab_tech:
             fig.add_trace(go.Bar(x=hist.index, y=hist, name="MACD hist",
                                  marker_color=np.where(hist >= 0, UP, DOWN), opacity=.5), i, 1)
             fig.add_trace(go.Scatter(x=line.index, y=line, name="MACD", line=dict(color=PALETTE[0])), i, 1)
-            fig.add_trace(go.Scatter(x=sig.index, y=sig, name="Signal", line=dict(color="#f97316")), i, 1)
+            fig.add_trace(go.Scatter(x=sig.index, y=sig, name="Signal", line=dict(color="#ca8a04")), i, 1)
 
-    fig.update_layout(height=320 + 180 * len(lower_panels), xaxis_rangeslider_visible=False,
-                      hovermode="x unified", legend=dict(orientation="h", y=1.04),
-                      margin=dict(l=10, r=10, t=60, b=10))
+    fig.update_yaxes(title_text="Price", row=1, col=1)
+    for i, panel in enumerate(lower_panels, start=2):
+        fig.update_yaxes(title_text=panel, row=i, col=1)
+        if panel == "RSI (14)":
+            fig.update_yaxes(range=[0, 100], tickvals=[30, 50, 70], row=i, col=1)
+    fig.update_xaxes(rangeslider_visible=False)
+    fig.update_layout(height=380 + 170 * len(lower_panels), hovermode="x unified",
+                      legend=dict(orientation="h", x=0, xanchor="left", y=1.0, yanchor="bottom",
+                                  traceorder="normal"),
+                      margin=dict(l=10, r=10, t=40, b=10))
     if log_scale:
         fig.update_yaxes(type="log", row=1, col=1)
     st.plotly_chart(fig, config=PLOTLY_CFG)

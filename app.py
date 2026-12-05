@@ -18,7 +18,7 @@ from config import (INDICATORS, INTERVALS, MARKETS, PERIODS, PERIODS_PER_YEAR,
                     UNIVERSE)
 from data import load_dividends, load_financials, load_info, load_many_info, load_prices
 
-st.set_page_config(page_title="Market Pulse", page_icon="📈", layout="wide")
+st.set_page_config(page_title="Market Pulse", layout="wide")
 
 PALETTE = ["#2563eb", "#f97316", "#16a34a", "#db2777", "#7c3aed",
            "#0891b2", "#ca8a04", "#dc2626", "#4b5563", "#65a30d"]
@@ -45,7 +45,7 @@ def label(t: str) -> str:
 # Sidebar filters
 # =====================================================================
 sb = st.sidebar
-sb.title("📈 Market Pulse")
+sb.title("Market Pulse")
 sb.caption("Data: Yahoo Finance via `yfinance`")
 
 sb.subheader("1. Universe")
@@ -88,7 +88,7 @@ min_sharpe = sb.slider("Min Sharpe ratio", -3.0, 5.0, -3.0, step=0.1)
 apply_screen = sb.checkbox("Apply screener to all charts", value=False)
 rf = sb.number_input("Risk-free rate % (for Sharpe)", 0.0, 15.0, 4.0, step=0.25) / 100
 
-if sb.button("🔄 Clear cache & refresh"):
+if sb.button("Clear cache & refresh"):
     st.cache_data.clear()
 
 # =====================================================================
@@ -169,7 +169,7 @@ with tab_over:
         st.subheader("Screener")
         view = summary.copy()
         view.insert(0, "Name", [UNIVERSE.get(t, (t,))[0] for t in view.index])
-        view.insert(1, "Pass", ["✅" if t in passed else "—" for t in view.index])
+        view.insert(1, "Pass", ["Yes" if t in passed else "No" for t in view.index])
         st.dataframe(
             view.style.format({c: "{:,.2f}" for c in view.select_dtypes("number").columns}, na_rep="–")
             .background_gradient(subset=["Period Return %"], cmap="RdYlGn"),
@@ -392,9 +392,9 @@ with tab_data:
     table.index = table.index.date
     st.dataframe(table, width="stretch", height=420)
     d1, d2 = st.columns(2)
-    d1.download_button("⬇️ Download prices (CSV)", table.to_csv().encode(),
+    d1.download_button("Download prices (CSV)", table.to_csv().encode(),
                        file_name=f"{field.lower()}_{start}_{end}.csv", mime="text/csv")
-    d2.download_button("⬇️ Download screener (CSV)", summary.to_csv().encode(),
+    d2.download_button("Download screener (CSV)", summary.to_csv().encode(),
                        file_name="screener.csv", mime="text/csv")
 
 # =====================================================================

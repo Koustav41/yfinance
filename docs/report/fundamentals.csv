@@ -1,0 +1,21 @@
+Ticker,Name,Sector,Industry,Country,Currency,Market Cap,P/E (TTM),Forward P/E,Price / Book,Dividend Yield,Beta,Profit Margin,ROE,52W High,52W Low
+AAPL,Apple Inc.,Technology,Consumer Electronics,United States,USD,5026245771264,38.51559,32.713406,44.842476,0.31,1.071,0.27604,1.42257,360.83,243.42
+MSFT,Microsoft Corporation,Technology,Software - Infrastructure,United States,USD,3341787594752,23.486431,18.546322,7.1032815,0.87,1.057,0.41169998,0.34221,559.15,349.2
+GOOGL,Alphabet Inc.,Communication Services,Internet Content & Information,United States,USD,3508584841216,14.902873,18.52317,5.3198752,0.31,1.197,0.50031,0.44286,408.61,262.73
+AMZN,"Amazon.com, Inc.",Consumer Cyclical,Internet Retail,United States,USD,2752159940608,20.575586,23.294724,4.4843807,0.0,1.46,0.16900998,0.27416,287.2,196.0
+META,"Meta Platforms, Inc.",Communication Services,Internet Content & Information,United States,USD,1599440158720,21.347664,17.596613,5.8714237,0.34,1.258,0.31145,0.32264,779.82,520.26
+NVDA,NVIDIA Corporation,Technology,Semiconductors,United States,USD,3351845011456,14.909774,8.359389,12.548364,0.72,2.318,0.62535,1.17364,243.37,124.5
+TSLA,"Tesla, Inc.",Consumer Cyclical,Auto Manufacturers,United States,USD,1623200104448,451.2637,189.67755,18.180008,0.0,1.713,0.031070001,0.03844,498.83,297.38
+JPM,JPMorgan Chase & Co.,Financial Services,Banks - Diversified,United States,USD,844085526528,13.332634,12.38349,2.402549,2.08,1.026,0.34592,0.18013,366.5,279.1
+V,Visa Inc.,Financial Services,Credit Services,United States,USD,804103847936,34.98133,25.138388,22.485,0.72,0.768,0.51203996,0.63507,442.23,293.89
+JNJ,Johnson & Johnson,Healthcare,Drug Manufacturers - General,United States,USD,645857280000,40.711685,23.204544,7.9211698,2.0,0.204,0.16203,0.20018,290.25,199.91
+XOM,ExxonMobil Holdings Corporation,Energy,Oil & Gas Integrated,United States,USD,662057844736,16.69753,12.99935,2.4909067,2.64,0.193,0.10463,0.15528,188.5,114.61
+WMT,Walmart Inc.,Consumer Defensive,Discount Stores,United States,USD,1003745312768,48.381683,39.28496,10.019761,0.78,0.508,0.02802,0.20552999,135.16,102.15
+RELIANCE.NS,Reliance Industries Limited,Energy,Oil & Gas Refining & Marketing,India,INR,18155164401664,22.109426,18.290102,1.9222943,0.45,0.147,0.06848,0.08759,1611.8,1152.2
+TCS.NS,Tata Consultancy Services Limited,Technology,Information Technology Services,India,INR,9211651031040,17.846628,15.847554,7.7418017,1.89,0.066,0.1822,0.45573002,3350.0,1976.8
+INFY.NS,Infosys Limited,Technology,Information Technology Services,India,INR,4744538488832,15.596539,14.688428,4.8684025,4.44,0.02,0.16217,0.29951,1728.0,980.4
+HDFCBANK.NS,HDFC Bank Limited,Financial Services,Banks - Regional,India,INR,13306427342848,18.843716,14.055306,2.1834216,1.51,0.343,0.26532,0.11005,1006.5,669.2
+ICICIBANK.NS,ICICI Bank Limited,Financial Services,Banks - Regional,India,INR,11950552514560,20.42245,16.92616,3.0559235,0.72,0.156,0.27844998,0.1649,1685.1,1187.6
+ITC.NS,ITC Limited,Consumer Defensive,Tobacco,India,INR,3786754752512,20.049768,18.337816,5.313088,5.3,-0.098,0.24441,0.26790002,409.5,252.8
+SUNPHARMA.NS,Sun Pharmaceutical Industries Limited,Healthcare,Drug Manufacturers - Specialty & Generic,India,INR,4492514820096,40.971554,29.974567,5.0245676,0.85,0.114,0.17793,0.13104,2046.9,1583.7
+TMPV.NS,Tata Motors Passenger Vehicles Limited,Consumer Cyclical,Auto Manufacturers,India,INR,953908592640,,6.898277,0.9072439,1.16,0.825,-0.00661,-0.01879,408.0,251.5

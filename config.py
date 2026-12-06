@@ -23,7 +23,7 @@ UNIVERSE = {
     "ICICIBANK.NS": ("ICICI Bank", "India NSE", "Financials"),
     "ITC.NS": ("ITC", "India NSE", "Consumer"),
     "SUNPHARMA.NS": ("Sun Pharma", "India NSE", "Healthcare"),
-    "TATAMOTORS.NS": ("Tata Motors", "India NSE", "Consumer"),
+    "TMPV.NS": ("Tata Motors PV", "India NSE", "Consumer"),
     # Indices
     "^GSPC": ("S&P 500", "Indices", "Index"),
     "^IXIC": ("Nasdaq Composite", "Indices", "Index"),
